@@ -100,7 +100,7 @@ private struct QRScannerView: View {
                             .multilineTextAlignment(.center)
                             .foregroundColor(.secondary)
                         Text(scannedText)
-                            .font(.footnote.monospaced())
+                            .font(.system(.footnote, design: .monospaced))
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding()
