@@ -219,6 +219,7 @@ private final class ScannerViewController: UIViewController, AVCaptureMetadataOu
     private let sessionQueue = DispatchQueue(label: "com.rootech.splitacademy.qr-camera")
     private var previewLayer: AVCaptureVideoPreviewLayer?
     private var hasDeliveredResult = false
+    private var shouldRunSession = true
 
     private let statusLabel: UILabel = {
         let label = UILabel()
@@ -250,7 +251,8 @@ private final class ScannerViewController: UIViewController, AVCaptureMetadataOu
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        sessionQueue.async { [captureSession] in
+        sessionQueue.async { [self] in
+            shouldRunSession = false
             if captureSession.isRunning {
                 captureSession.stopRunning()
             }
@@ -278,7 +280,7 @@ private final class ScannerViewController: UIViewController, AVCaptureMetadataOu
 
     private func configureAndStartSession() {
         sessionQueue.async { [weak self] in
-            guard let self = self else { return }
+            guard let self = self, self.shouldRunSession else { return }
 
             guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
                 self.reportError("No rear camera is available on this device.")
